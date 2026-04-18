@@ -1,0 +1,24 @@
+<!-- Extending the base layout from the layout.html file-->
+
+{% extends "normal/layout.html" %}
+
+{% block title %} Home {% endblock %}
+
+{% block content%}
+    <div class="jumbotron text-center">
+        <h1 class="display-4">E-Commerce App</h1>
+        <p class="lead">Add Bookings</p>
+        <hr class="my-4">
+        <p>
+            Use the navigation bar to add, view, or delete your bookings
+        </p>
+        <a href="{% url 'read'%}" class="btn btn-primary btn-lg" role="button">View List</a>
+    </div>
+    <div class="container">
+        <p>Welcome, {{request.user.username}}</p>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+{% endblock %}

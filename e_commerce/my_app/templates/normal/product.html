@@ -1,0 +1,33 @@
+<!-- Extending the base layout from the layout.html -->
+{% extends "normal/layout.html" %}
+
+{% block title %} Home {% endblock %}
+
+{% block content %}
+    <h1 class="text-center">Lists</h1>
+    <table class="table table-bordered table-stripped text-center">
+        <thead class="thead-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone No</th>
+                <th>Address</th>
+                <th>Product Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for list in lists %}
+            <tr>
+                <td>{{list.customer_id}}</td>
+                <td>{{list.customer_name}}</td>
+                <td>{{list.customer_mobile}}</td>
+                <td>{{list.shipment_address}}</td>
+                <td>{{list.product_name}}</td>
+                <td>
+                    <a href="{% url 'delete' list.customer_id %}" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
